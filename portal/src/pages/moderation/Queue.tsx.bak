@@ -1,0 +1,49 @@
+import { useEffect, useState } from 'react'
+import api from '@/lib/api'
+import Table from '@/components/Table'
+import { Link, useNavigate } from 'react-router-dom'
+import { Item } from '@/lib/types'
+
+export default function ModerationQueue(){
+  const [items, setItems] = useState<Item[]>([])
+  const [loading, setLoading] = useState(false)
+  const [q, setQ] = useState('')
+
+  const fetchData = async () => {
+    setLoading(true)
+    try {
+      const res = await api.get('/admin/items', { params: { moderation_status: 'PENDING', limit: 50, search_query: q || undefined } })
+      setItems(res.data)
+    } catch (e) {
+      console.error(e)
+      setItems([])
+    } finally { setLoading(false) }
+  }
+
+  useEffect(() => { fetchData() }, [])
+
+  const navigate = useNavigate()
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center gap-3">
+        <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Поиск..." className="border rounded-lg px-3 py-2" />
+        <button onClick={fetchData} className="px-4 py-2 rounded-lg bg-gray-900 text-white hover:opacity-90">{loading ? 'Загрузка...' : 'Обновить'}</button>
+      </div>
+      <Table
+        headers={['ID', 'Название', 'Цена (сут/мес)', 'Создано', 'Действия']}
+        rows={items.map(it => [
+          <span key={'id-'+it.id} className="text-gray-500">#{it.id}</span>,
+          <div key={'t-'+it.id} className="max-w-xs truncate">{it.title}</div>,
+          <div key={'p-'+it.id}>{it.price_day ?? '—'} / {it.price_month ?? '—'}</div>,
+          <div key={'c-'+it.id} className="text-sm text-gray-500">{it.created_at ? new Date(it.created_at).toLocaleString() : '—'}</div>,
+          <div key={'a-'+it.id} className="flex gap-2">
+            <button onClick={()=>navigate(`/moderation/${it.id}`)} className="px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200">Открыть</button>
+            <Link to={`/moderation/${it.id}`} className="px-3 py-1.5 rounded-lg bg-gray-900 text-white hover:opacity-90">Проверить</Link>
+          </div>
+        ])}
+      />
+      {items.length === 0 && <div className="text-sm text-gray-500">Очередь пуста</div>}
+    </div>
+  )
+}

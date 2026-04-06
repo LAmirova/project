@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <title>Прокат</title>
+
+    <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials" />
+    <!-- Цвет темы/адресной строки (нейтральный, чтобы не появлялись тёмные полосы сверху) -->
+    <meta name="theme-color" content="#ffffff" />
+
+    <!-- iOS PWA (полноэкранный режим) -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <!-- iOS: избегаем "чёрной полосы" в зоне статус-бара -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="АрендаСити" />
+
+    <!-- Android -->
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <!-- Иконки (vite-plugin-pwa может генерировать манифест) -->
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+  </head>
+  <body class="bg-gray-50">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

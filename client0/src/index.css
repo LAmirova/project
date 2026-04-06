@@ -1,0 +1,125 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Цветовая схема по умолчанию */
+:root {
+  color-scheme: light;
+  --sat: env(safe-area-inset-top);
+  --sab: env(safe-area-inset-bottom);
+  --sal: env(safe-area-inset-left);
+  --sar: env(safe-area-inset-right);
+}
+
+/* ────────────────────────────────────────────────
+   ГЛОБАЛЬНЫЙ ФОН (БЕЗ BLUR)
+   ──────────────────────────────────────────────── */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  position: relative;
+  overflow-x: hidden;
+
+  /* Нейтральный фон для тестирования: без картинок/градиентов */
+  background: #f6f7f9;
+}
+
+/* Отключаем прежние blur-слои */
+body::before,
+body::after {
+  content: none !important;
+}
+
+/* ────────────────────────────────────────────────
+   КОНТЕЙНЕРЫ / UI
+   ──────────────────────────────────────────────── */
+
+.container-base {
+  @apply max-w-6xl mx-auto px-4;
+}
+
+/* Кнопки / инпуты / карточки */
+.btn {
+  @apply inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-medium text-white transition disabled:opacity-50;
+  background-color: #6959FD;
+}
+
+.btn:hover {
+  background-color: #5146D9;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-medium transition disabled:opacity-50;
+  background-color: #F1F0FF;
+  color: #6959FD;
+}
+
+.btn-secondary:hover {
+  background-color: #E5E3FF;
+}
+.btn-ghost {
+  @apply inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-medium bg-transparent text-gray-900 hover:bg-gray-100 disabled:opacity-50 transition;
+}
+.input {
+  @apply w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500;
+}
+
+.card {
+  @apply rounded-2xl border border-gray-200 bg-white shadow-sm;
+}
+
+/* ────────────────────────────────────────────────
+   МОБИЛЬНЫЕ / PWA ФИКСЫ
+   ──────────────────────────────────────────────── */
+
+@supports (height: 100dvh) {
+  .min-h-app {
+    min-height: 100dvh;
+  }
+}
+
+@supports not (height: 100dvh) {
+  .min-h-app {
+    min-height: 100vh;
+  }
+}
+
+.p-safe {
+  padding-top: var(--sat);
+  padding-bottom: var(--sab);
+  padding-left: max(1rem, var(--sal));
+  padding-right: max(1rem, var(--sar));
+}
+
+@media (display-mode: standalone) {
+  .standalone\:pb-safe {
+    padding-bottom: var(--sab);
+  }
+}
+
+/* Тач-таргеты */
+.touch-target {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* iOS fix */
+@supports (-webkit-touch-callout: none) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Видимый фокус */
+.focus-visible {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500;
+}
+
+/* Слой оставляем (не мешает), но параллакс-логики больше нет */
+.parallax-layer {
+  will-change: auto;
+}
