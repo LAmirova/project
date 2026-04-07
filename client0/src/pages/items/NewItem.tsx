@@ -286,15 +286,23 @@ export default function NewItem() {
   const previewImageUrl = cardPhotos[0] ? URL.createObjectURL(cardPhotos[0]) : undefined;
 
   // --- helpers ---
-  async function urlToFile(
-    url: string,
-    filename: string,
-    mime = 'application/octet-stream',
-  ): Promise<File> {
-    const b = await api.getBlob(url, { absoluteBase: '' });
-    const type = (b as any).type || mime;
-    return new File([b], filename, { type });
+async function urlToFile(
+  url: string,
+  filename: string,
+  mime = 'application/octet-stream',
+): Promise<File> {
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    const blob = await response.blob();
+    return new File([blob], filename, { type: blob.type || mime });
+  } catch (error) {
+    console.error('Failed to fetch file:', error);
+    throw error;
   }
+}
 
   // Обработчик выбора файлов для карточки: добавляем обычные фото + если live → скачиваем GIF и тоже кладём в cardPhotos
   const handleCardFiles = async (files: File[]) => {

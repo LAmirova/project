@@ -1,9 +1,14 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./index.html', './src/**/*.{ts,tsx}'],
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
-    extend: {},
-    
+        extend: {
+      colors: {
+        // можно добавить кастомные цвета для тёмной темы
+      },
   },
-  plugins: [],
-};
+  plugins: [
+    require('tailwind-scrollbar-hide'), // 👈 ДОБАВЬТЕ ЭТУ СТРОКУ
+  ],
+}
+}

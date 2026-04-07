@@ -857,3 +857,37 @@ Traceback (most recent call last):
     import pandas as pd
 ModuleNotFoundError: No module named 'pandas'
 2026-04-06 12:07:27,015 - app.services.deal_scheduler - INFO - Deal scheduler started
+2026-04-07 02:01:19,022 - app.app_factory - INFO - Shutdown complete.
+2026-04-07 02:01:20,307 - app.app_factory - INFO - Initializing database...
+2026-04-07 02:01:20,314 - app.app_factory - INFO - Initialized.
+2026-04-07 02:01:20,333 - app.app_factory - INFO - Connected to Redis.
+2026-04-07 02:01:20,341 - app.services.ocr_service - INFO - DEVICE: cpu
+2026-04-07 02:01:20,422 - app.services.ocr_service - ERROR - Failed to init RussianDocsOCR Pipeline: No module named 'pandas'
+Traceback (most recent call last):
+  File "/Users/laurka/project/app/services/ocr_service.py", line 113, in __init__
+    self._pipeline = Pipeline(model_format="ONNX", device=device)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/laurka/project/RussianDocsOCR/russian_docs_ocr/document_processing/pipeline/pipeline.py", line 212, in __init__
+    self.doctype = DocType(model_format=model_format, device=device, verbose=verbose)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/laurka/project/RussianDocsOCR/russian_docs_ocr/document_processing/pipeline_modules/doctype_classificator/doc_type.py", line 16, in __init__
+    super().__init__(self.model_name, model_format=model_format, device=device, verbose=verbose)
+  File "/Users/laurka/project/RussianDocsOCR/russian_docs_ocr/document_processing/pipeline_modules/base_module.py", line 34, in __init__
+    self.model = ModelLoader(verbose=verbose)(self.__model_path, device=device)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/laurka/project/RussianDocsOCR/russian_docs_ocr/document_processing/processing/models.py", line 43, in __call__
+    model = self.__load_metric_model()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/laurka/project/RussianDocsOCR/russian_docs_ocr/document_processing/processing/models.py", line 85, in __load_metric_model
+    MetricPostprocessing(
+  File "/Users/laurka/project/RussianDocsOCR/russian_docs_ocr/document_processing/processing/postprocessing.py", line 130, in __init__
+    import pandas as pd
+ModuleNotFoundError: No module named 'pandas'
+2026-04-07 02:01:20,424 - app.services.deal_scheduler - INFO - Deal scheduler started
+2026-04-07 02:26:39,071 - app.services.item_catalog - INFO - ModerationQueue created for item 3 with PENDING
+2026-04-07 02:48:34,665 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "/Users/laurka/project/venv/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'

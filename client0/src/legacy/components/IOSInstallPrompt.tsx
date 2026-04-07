@@ -70,7 +70,7 @@ export default function IOSInstallPrompt() {
           ⬆️
         </div>
         <div className="text-sm leading-5">
-          <div className="font-medium mb-1">Добавьте АрендаСити на экран Домой</div>
+          <div className="font-medium mb-1">Добавьте Прокат на экран Домой</div>
           <div className="text-gray-600">
             В Safari нажмите <span className="whitespace-nowrap">«Поделиться» ⎋</span> внизу, затем
             выберите <span className="whitespace-nowrap">«На экран Домой»</span>.

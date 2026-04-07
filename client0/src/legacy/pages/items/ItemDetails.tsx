@@ -137,7 +137,7 @@ export default function ItemDetails() {
 
   return (
     <>
-      <PageMeta title={`${item?.title || 'Объявление'} — АрендаСити`} />
+      <PageMeta title={`${item?.title || 'Объявление'} — Прокат`} />
 
       {/* Двухколоночный лейаут как в Figma (UX), без смены цветов проекта */}
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-6">

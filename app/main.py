@@ -1,10 +1,4 @@
-
-
 from __future__ import annotations
-
-import os
-
-print("🔥 DB FILE:", os.path.abspath("app.db"))
 
 from app.app_factory import create_app
 

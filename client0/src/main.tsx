@@ -7,6 +7,7 @@ import { LegacyRoutes } from './legacy/LegacyAppRoutes'
 import App from './App';
 import './index.css';
 
+
 // PWA: регистрация Service Worker (vite-plugin-pwa)
 import { registerSW } from 'virtual:pwa-register';
 registerSW({ immediate: true });

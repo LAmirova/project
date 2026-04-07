@@ -61,7 +61,7 @@ export default function Home() {
   const [loadingPopular, setLoadingPopular] = useState(false);
 
   useEffect(() => {
-    document.title = 'ПРОКАТ';
+    document.title = 'Прокат';
   }, []);
 
   useEffect(() => {
